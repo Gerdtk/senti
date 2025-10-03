@@ -1,0 +1,21 @@
+paths:
+  raw: data/raw
+  proc: data/proc
+
+ingest:
+  formats:
+    - csv
+    - json
+    - parquet
+  default_format: csv
+  encoding: utf-8
+
+model:
+  backbone: cardiffnlp/twitter-roberta-base-sentiment-latest
+  device: auto
+  batch_size: 32
+
+clean:
+  lower: true
+  rm_accents: true
+  rm_punct: true 

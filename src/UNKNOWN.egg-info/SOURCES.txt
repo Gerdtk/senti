@@ -1,0 +1,17 @@
+pyproject.toml
+src/UNKNOWN.egg-info/PKG-INFO
+src/UNKNOWN.egg-info/SOURCES.txt
+src/UNKNOWN.egg-info/dependency_links.txt
+src/UNKNOWN.egg-info/top_level.txt
+src/vs/clean/_init_.py
+src/vs/clean/text.py
+src/vs/eda/_init_.py
+src/vs/eval/_init_.py
+src/vs/features/_init_.py
+src/vs/ingest/_init_.py
+src/vs/ingest/loader.py
+src/vs/model/_init_.py
+src/vs/monitor/_init_.py
+src/vs/serve/_init_.py
+src/vs/serve/clean_api.py
+src/vs/utils/_init_.py

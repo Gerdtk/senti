@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> modulo Python</title>
+    <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; }
+    textarea { width: 100%; min-height: 120px; }
+    .out { white-space: pre-wrap; background: #235235; padding: .75rem; border-radius: .5rem; }
+    button { padding: .5rem 1rem; border-radius: .5rem; border: 1px solid #ccc; cursor: pointer; }
+  </style>
+</head>
+<body>
+    <h1> Limpieza de texto </h1>
+    <p>Escribe un texto y envíalo a la API <code>/clean</code>.</p>
+
+  <label for="in">Texto</label>
+  <textarea id="in" placeholder="Pega aquí tu comentario..."></textarea>
+
+  <div style="margin:.75rem 0;">
+    <button id="btn">Limpiar</button>
+  </div>
+
+  <h3>Resultado</h3>
+  <div id="out" class="out">—</div>
+
+  <script>
+    const btn = document.getElementById('btn');
+    const input = document.getElementById('in');
+    const out = document.getElementById('out');
+    
+
+    async function cleanOnce() {
+      const text = input.value.trim();
+      if (!text) { out.textContent = 'Escribe algo primero.'; return; }
+
+      // enviamos como batch de 1 ítem a POST /clean
+      const res = await fetch('/clean', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ texts: [text] })
+      });
+      if (!res.ok) { out.textContent = 'Error ' + res.status; return; }
+
+      const data = await res.json();
+      out.textContent = data.clean?.[0] ?? '(sin respuesta)';
+    }
+
+    btn.addEventListener('click', cleanOnce);
+  </script>
+</body>
+</html>
